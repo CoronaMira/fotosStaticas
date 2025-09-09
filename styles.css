@@ -152,8 +152,18 @@ main {
     visibility: visible;
     transform: translate(-50%, -50%) scale(1);
 }
-
+.content-layout:has(.nombre-item[data-image="alvarez"]:hover) #foto-alvarez {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
 .content-layout:has(.nombre-item[data-image="logan"]:hover) #foto-logan {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.content-layout:has(.nombre-item[data-image="baez"]:hover) #foto-baez {
     opacity: 1;
     visibility: visible;
     transform: translate(-50%, -50%) scale(1);
