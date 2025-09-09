@@ -1,0 +1,356 @@
+/* Reset y configuración base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* Contenedor principal */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    overflow: visible;
+    position: relative;
+}
+
+/* Header */
+header {
+    background: linear-gradient(45deg, #2c3e50, #3498db);
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    letter-spacing: 1px;
+}
+
+/* Main content */
+main {
+    padding: 40px;
+    min-height: 500px;
+    overflow: visible;
+    position: relative;
+}
+
+/* Layout de dos columnas */
+.content-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Columna de nombres */
+.nombres-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Lista de nombres */
+.nombres-lista {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 0;
+    margin: 0;
+}
+
+/* Item individual de nombre */
+.nombre-item {
+    display: block;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.nombre-item:hover {
+    transform: translateX(10px);
+}
+
+/* Columna de imagen */
+.imagen-column {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+    position: sticky;
+    top: 20px;
+}
+
+/* Display de foto */
+.foto-display {
+    width: 100%;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+    position: relative;
+}
+
+/* Estilo del nombre */
+.nombre {
+    display: inline-block;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #2c3e50;
+    padding: 15px 30px;
+    background: white;
+    border: 3px solid #3498db;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.nombre:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Estilo de la foto */
+.foto {
+    width: 300px;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+}
+
+/* Hover states para mostrar imágenes específicas */
+.content-layout:has(.nombre-item[data-image="corona_mira_nayeli"]:hover) #foto-corona_mira_nayeli {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.content-layout:has(.nombre-item[data-image="logan"]:hover) #foto-logan {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Hover effect para nombres */
+.nombre-item:hover {
+    transform: translateX(10px);
+}
+
+/* Estado por defecto - mostrar texto placeholder */
+.foto-display::before {
+    content: "Pasa el cursor sobre un nombre para ver la foto";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 16px;
+    text-align: center;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+}
+
+/* Ocultar texto cuando hay una imagen visible */
+.content-layout:has(.nombre-item:hover) .foto-display::before {
+    opacity: 0;
+}
+
+/* Responsive Design */
+
+/* Tablet */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        border-radius: 15px;
+    }
+    
+    header {
+        padding: 30px 15px;
+    }
+    
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    main {
+        padding: 30px 20px;
+    }
+    
+    /* Cambiar a layout vertical en tablet */
+    .content-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .imagen-column {
+        order: -1;
+        min-height: 300px;
+        position: static;
+    }
+    
+    .foto-display {
+        height: 300px;
+    }
+    
+    .foto {
+        width: 250px;
+        height: 300px;
+    }
+    
+    .nombre {
+        font-size: 1.5rem;
+        padding: 12px 25px;
+    }
+    
+    .nombres-lista {
+        gap: 20px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.8rem;
+        letter-spacing: 0.5px;
+    }
+    
+    header {
+        padding: 25px 15px;
+    }
+    
+    main {
+        padding: 25px 15px;
+    }
+    
+    .content-layout {
+        gap: 20px;
+    }
+    
+    .imagen-column {
+        min-height: 250px;
+    }
+    
+    .foto-display {
+        height: 250px;
+    }
+    
+    .foto {
+        width: 200px;
+        height: 250px;
+    }
+    
+    .nombre {
+        font-size: 1.3rem;
+        padding: 10px 20px;
+    }
+    
+    .nombres-lista {
+        gap: 15px;
+    }
+    
+    .foto-display::before {
+        font-size: 14px;
+        padding: 0 15px;
+    }
+}
+
+/* Pantallas muy pequeñas */
+@media (max-width: 320px) {
+    .content-layout {
+        gap: 15px;
+    }
+    
+    .imagen-column {
+        min-height: 200px;
+    }
+    
+    .foto-display {
+        height: 200px;
+    }
+    
+    .foto {
+        width: 160px;
+        height: 200px;
+    }
+    
+    .nombre {
+        font-size: 1.1rem;
+        padding: 8px 16px;
+    }
+    
+    .foto-display::before {
+        font-size: 12px;
+        padding: 0 10px;
+    }
+}
+
+/* Mejoras de accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Focus states para navegación por teclado */
+.nombre-item:focus-within .foto-container {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(10px);
+}
+
+.nombre:focus {
+    outline: 3px solid #3498db;
+    outline-offset: 2px;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    }
+    
+    .container {
+        background: rgba(44, 62, 80, 0.95);
+        color: #ecf0f1;
+    }
+    
+    .nombre {
+        color: #ecf0f1;
+        background: rgba(44, 62, 80, 0.9);
+        border-color: #3498db;
+    }
+}
